@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | AI Resume Builder</title>
+  <link rel="stylesheet" href="auth.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <i class="fas fa-brain"></i>
+    </div>
+
+    <h2>Create Account</h2>
+    <p>Start building your AI resume</p>
+
+    <div class="input-group">
+      <input type="text" placeholder="Username">
+    </div>
+
+    <div class="input-group">
+      <input type="password" placeholder="Password">
+    </div>
+
+    <button class="btn">Sign Up</button>
+
+    <div class="social-btn">
+      <i class="fas fa-mobile-alt"></i> Sign up with Mobile
+    </div>
+
+    <div class="social-btn">
+      <i class="fas fa-envelope"></i> Sign up with Email
+    </div>
+
+    <div class="social-btn">
+      <i class="fab fa-google"></i> Sign up with Google
+    </div>
+
+    <div class="footer-text">
+      Already have an account?
+      <a href="#" onclick="smoothRedirect('login.html')"> login here</a>
+
+    </div>
+
+    <div class="footer-text">
+      By signing up, you agree to Our Terms of Service and Privacy Policy
+    </div>
+  </div>
+  <script>
+function smoothRedirect(page) {
+  document.body.classList.add("fade-out");
+  setTimeout(() => {
+    window.location.href = page;
+  }, 400);
+}
+</script>
+<script>
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  document.body.setAttribute("data-theme", savedTheme);
+}
+
+function toggleTheme() {
+  const current = document.body.getAttribute("data-theme");
+  const next = current === "light" ? "dark" : "light";
+
+  document.body.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+}
+</script>
+<script src="theme.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+
+  <div class="auth-card">
+    <h2>Password Recovery</h2>
+    <p>Enter your registered email</p>
+
+    <div class="input-group">
+      <input type="email" placeholder="Email Address">
+    </div>
+
+    <button class="btn">Verify Email</button>
+
+    <div class="footer-text">
+      <a href="login.html">Back to Login</a>
+    </div>
+  </div>
+  <script>
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  document.body.setAttribute("data-theme", savedTheme);
+}
+
+function toggleTheme() {
+  const current = document.body.getAttribute("data-theme");
+  const next = current === "light" ? "dark" : "light";
+
+  document.body.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+}
+</script>
+<script src="theme.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin | AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<div class="admin-wrapper">
+
+  <!-- LOGIN -->
+  <div id="adminLogin" class="card">
+    <h2>Admin Login</h2>
+    <input value="admin" disabled />
+    <input id="adminPass" type="password" placeholder="Admin Password" />
+    <button onclick="adminLogin()">Login</button>
+    <p id="adminErr"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminDash" class="card hidden">
+    <h2>Admin Panel</h2>
+    <button onclick="renderLogs()">View Logs</button>
+    <button onclick="downloadPDF()">Download Logs (PDF)</button>
+    <button onclick="adminLogout()">Logout</button>
+
+    <table id="logsTable">
+      <thead>
+        <tr>
+          <th>Date (IST)</th>
+          <th>Page</th>
+          <th>Data</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

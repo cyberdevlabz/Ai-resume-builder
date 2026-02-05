@@ -1,0 +1,49 @@
+{
+  "branches": {
+    "BCA": {
+      "type": "student",
+      "rollRange": {
+        "start": 5001,
+        "end": 5054
+      }
+    },
+    "MSDS": {
+      "type": "student",
+      "rollRange": {
+        "start": 4001,
+        "end": 4025
+      }
+    },
+    "MPCS": {
+      "type": "student",
+      "rollRange": {
+        "start": 3001,
+        "end": 3030
+      }
+    },
+    "BA": {
+      "type": "student",
+      "rollRange": {
+        "start": 2001,
+        "end": 2040
+      }
+    },
+    "B.COM": {
+      "type": "student",
+      "rollRange": {
+        "start": 1001,
+        "end": 1050
+      }
+    },
+    "FACULTY": {
+      "type": "faculty",
+      "names": [
+        "murali krishna sir",
+        "veerababu sir",
+        "prabhakar sir",
+        "sasikala madam",
+        "swetha madam"
+      ]
+    }
+  }
+}

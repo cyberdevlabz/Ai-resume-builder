@@ -1,0 +1,36 @@
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top right,#090747,#051041);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  width: 300px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.hidden { display: none; }
+
+input, button {
+  width: 90%;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  border: none;
+}
+
+button { background:#2563eb; color:#fff; cursor:pointer; }
+
+table {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+th, td { padding: 6px; text-align:center; }

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard | AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- AUTH GUARD -->
+<script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="brand">
+    🧠 AI Resume Builder – By BCA 2<sup>nd</sup> Year
+  </div>
+
+  <div class="top-actions">
+    <span class="theme-toggle" onclick="toggleTheme()">🌓</span>
+
+    <div class="profile">
+      <i class="fas fa-user-circle"></i>
+      <div class="profile-dropdown">
+        <p class="username">Username</p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav>
+      <a data-view="dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a>
+      <a data-view="resumes"><i class="fas fa-file-alt"></i> My Resumes</a>
+      <a data-view="builder"><i class="fas fa-magic"></i> AI Resume Builder</a>
+      <a data-view="enhance"><i class="fas fa-brain"></i> AI Enhancements</a>
+      <a data-view="templates"><i class="fas fa-layer-group"></i> Templates</a>
+      <a data-view="score"><i class="fas fa-chart-pie"></i> Resume Score</a>
+      <a data-view="settings"><i class="fas fa-cog"></i> Settings</a>
+      <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <!-- PROGRESS RING -->
+    <div class="progress-box">
+      <svg width="110" height="110">
+        <circle cx="55" cy="55" r="45" class="ring-bg" />
+        <circle cx="55" cy="55" r="45" class="ring-fill" />
+      </svg>
+      <div class="progress-text">
+        <strong>70%</strong>
+        <span>Resume Completed</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="welcome-card">
+        <h2>Welcome back, <span id="dashboardUsername">User</span> 👋</h2>
+        <p>Let’s build a job-winning resume today.</p>
+      </div>
+
+      <div class="quick-actions">
+        <div class="action-card" data-view="builder">
+          <h4>Create New Resume</h4>
+          <p>Start building with live preview</p>
+        </div>
+        <div class="action-card" data-view="enhance">
+          <h4>Enhance Resume</h4>
+          <p>Improve with AI suggestions</p>
+        </div>
+        <div class="action-card" data-view="resumes">
+          <h4>View Saved Resumes</h4>
+          <p>Edit and manage resumes</p>
+        </div>
+        <div class="action-card" data-view="score">
+          <h4>Resume Score</h4>
+          <p>Check ATS compatibility</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER SECTIONS (FUTURE CONTENT READY) -->
+   <section id="view-resumes" class="view hidden">
+
+  <div class="section-header">
+    <h2>My Resumes</h2>
+    <p>Manage and update your saved resumes</p>
+  </div>
+
+  <div class="resumes-grid">
+
+    <div class="resume-card" data-id="1">
+      <h4>Software Developer Resume</h4>
+      <p class="role">Role: Frontend Developer</p>
+      <p class="updated">Last updated: 2 days ago</p>
+
+      <div class="resume-actions">
+        <button class="edit">Edit</button>
+        <button class="ai">AI Enhance</button>
+        <button class="download">Download ▾</button>
+        <button class="delete">Delete</button>
+      </div>
+    </div>
+
+    <div class="resume-card" data-id="2">
+      <h4>Internship Resume</h4>
+      <p class="role">Role: Software Intern</p>
+      <p class="updated">Last updated: 1 week ago</p>
+
+      <div class="resume-actions">
+        <button class="edit">Edit</button>
+        <button class="ai">AI Enhance</button>
+        <button class="download">Download ▾</button>
+        <button class="delete">Delete</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+    <section id="view-builder" class="view hidden resume-builder">
+<!-- LEFT: RESUME EDITOR -->
+  <div class="editor-panel">
+    <h3>RESUME EDITOR</h3>
+
+    <button class="accordion">Personal Details ▾</button>
+    <div class="panel">
+      <input placeholder="Full Name" data-bind="name">
+      <input placeholder="Email" data-bind="email">
+      <input placeholder="Mobile Number" data-bind="phone">
+      <input placeholder="Address" data-bind="address">
+    </div>
+
+    <button class="accordion">Education ▾</button>
+    <div class="panel">
+      <input placeholder="Institution">
+      <input placeholder="Degree / Class">
+      <input placeholder="Year">
+    </div>
+
+    <button class="accordion">Skills ▾</button>
+    <div class="panel">
+      <input placeholder="Skill 1">
+      <input placeholder="Skill 2">
+      <input placeholder="Skill 3">
+    </div>
+
+    <button class="accordion">Experience ▾</button>
+    <div class="panel">
+      <input placeholder="Job Role">
+      <input placeholder="Company">
+      <input placeholder="Years">
+    </div>
+
+    <button class="finish-btn">Finish</button>
+  </div>
+
+  <!-- RIGHT: LIVE PREVIEW -->
+  <div class="preview-panel">
+    <div class="resume-preview">
+      <h1 id="pv-name">Your Name</h1>
+      <p id="pv-contact">email@example.com | 0000000000</p>
+
+      <h2>Education</h2>
+      <p>—</p>
+
+      <h2>Skills</h2>
+      <ul id="pv-skills"></ul>
+
+      <h2>Experience</h2>
+      <p>—</p>
+    </div>
+  </div>
+
+</section>
+
+ <section id="view-enhance" class="view hidden">
+
+  <div class="section-header">
+    <h2>AI Enhancements</h2>
+    <p>Improve your resume using smart, role-aware suggestions</p>
+  </div>
+
+  <div class="ai-grid">
+
+    <div class="ai-card" data-ai="summary">
+      <h4>Improve Summary</h4>
+      <p>Make your profile summary more professional</p>
+      <button>Enhance</button>
+    </div>
+
+    <div class="ai-card" data-ai="bullets">
+      <h4>Rewrite Bullet Points</h4>
+      <p>Convert simple points into impact-driven bullets</p>
+      <button>Enhance</button>
+    </div>
+
+    <div class="ai-card" data-ai="keywords">
+      <h4>Optimize Keywords</h4>
+      <p>Align resume with job-role keywords</p>
+      <button>Enhance</button>
+    </div>
+
+    <div class="ai-card" data-ai="tone">
+      <h4>Convert Resume Tone</h4>
+      <p>Student → Professional</p>
+      <button>Enhance</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+   <section id="view-templates" class="view hidden">
+
+  <div class="section-header">
+    <h2>Resume Templates</h2>
+    <p>Select a template to apply to your resume preview</p>
+  </div>
+
+  <div class="templates-grid">
+
+    <div class="template-card" data-template="classic">
+      <div class="template-preview">Classic</div>
+      <button>Use Template</button>
+    </div>
+
+    <div class="template-card" data-template="modern">
+      <div class="template-preview">Modern</div>
+      <button>Use Template</button>
+    </div>
+
+    <div class="template-card" data-template="professional">
+      <div class="template-preview">Professional</div>
+      <button>Use Template</button>
+    </div>
+
+    <div class="template-card" data-template="minimal">
+      <div class="template-preview">Minimal</div>
+      <button>Use Template</button>
+    </div>
+
+  </div>
+
+</section>
+
+   <section id="view-score" class="view hidden">
+
+  <div class="section-header">
+    <h2>Resume Score (ATS)</h2>
+    <p>Check how well your resume matches ATS expectations</p>
+  </div>
+
+  <div class="score-layout">
+
+    <!-- SCORE RING -->
+    <div class="score-ring-box">
+      <svg width="160" height="160">
+        <circle cx="80" cy="80" r="65" class="ring-bg" />
+        <circle cx="80" cy="80" r="65" class="ring-fill score-fill" />
+      </svg>
+      <div class="score-text">
+        <strong id="score-value">0%</strong>
+        <span>ATS Score</span>
+      </div>
+    </div>
+
+    <!-- SCORE DETAILS -->
+    <div class="score-details">
+      <ul>
+        <li id="chk-name">❌ Name provided</li>
+        <li id="chk-email">❌ Email provided</li>
+        <li id="chk-phone">❌ Phone provided</li>
+        <li id="chk-skills">❌ Skills added</li>
+        <li id="chk-exp">❌ Experience added</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+   <section id="view-settings" class="view hidden">
+
+  <div class="section-header">
+    <h2>Account Settings</h2>
+    <p>Manage your profile and security</p>
+  </div>
+
+  <div class="settings-grid">
+
+    <!-- PROFILE -->
+    <div class="settings-card">
+      <h4>Profile</h4>
+      <input id="set-username" placeholder="Change username" />
+      <input id="set-email" placeholder="Change email address" />
+      <button onclick="saveProfile()">Save Profile</button>
+    </div>
+
+    <!-- PROFILE IMAGE -->
+    <div class="settings-card">
+      <h4>Profile Image</h4>
+      <input type="file" id="profile-img" accept="image/*" />
+      <small>Image resize supported</small>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="settings-card">
+      <h4>Change Password</h4>
+      <input type="password" placeholder="Current password" />
+      <input type="password" placeholder="New password" />
+      <input type="password" placeholder="Confirm new password" />
+      <button onclick="changePassword()">Update Password</button>
+    </div>
+
+    <!-- THEME -->
+    <div class="settings-card">
+      <h4>Theme</h4>
+      <p>Toggle Dark / Light mode</p>
+      <button onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+  </div>
+
+</section>
+   </main>
+</div>
+
+  <!-- EXPORT MODAL -->
+<div id="exportModal" class="export-modal hidden">
+  <div class="export-box">
+    <h3>Export Resume</h3>
+    <p>Select format to download</p>
+
+    <div class="export-options">
+      <button data-format="PDF">PDF</button>
+      <button data-format="PNG">PNG</button>
+      <button data-format="JPG">JPG</button>
+      <button data-format="JPEG">JPEG</button>
+    </div>
+
+    <button class="close-export" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+
+
+<script src="theme.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

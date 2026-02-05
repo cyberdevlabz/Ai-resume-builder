@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resume Editor | AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="resume-editor.css" />
+</head>
+<body>
+
+<!-- AUTH GUARD -->
+<script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="editor-layout">
+
+  <!-- LEFT: RESUME EDITOR -->
+  <aside class="editor-panel">
+    <h3>RESUME EDITOR</h3>
+
+    <!-- SECTION: PERSONAL -->
+    <button class="accordion">Personal Details ▾</button>
+    <div class="panel">
+      <input placeholder="Full Name" data-bind="name" />
+      <input placeholder="Email" data-bind="email" />
+      <input placeholder="Mobile Number" data-bind="phone" />
+      <input placeholder="Address" data-bind="address" />
+    </div>
+
+    <!-- SECTION: EDUCATION -->
+    <button class="accordion">Education ▾</button>
+    <div class="panel">
+      <input placeholder="Institution" data-bind="edu1" />
+      <input placeholder="Degree / Class" data-bind="edu2" />
+      <input placeholder="Year" data-bind="edu3" />
+    </div>
+
+    <!-- SECTION: SKILLS -->
+    <button class="accordion">Skills ▾</button>
+    <div class="panel">
+      <input placeholder="Skill 1" data-bind="skill1" />
+      <input placeholder="Skill 2" data-bind="skill2" />
+      <input placeholder="Skill 3" data-bind="skill3" />
+    </div>
+
+    <!-- SECTION: EXPERIENCE -->
+    <button class="accordion">Experience ▾</button>
+    <div class="panel">
+      <input placeholder="Job Role" data-bind="exp1" />
+      <input placeholder="Company" data-bind="exp2" />
+      <input placeholder="Years" data-bind="exp3" />
+    </div>
+
+    <button class="finish-btn">Finish</button>
+  </aside>
+
+  <!-- RIGHT: LIVE PREVIEW -->
+  <main class="preview-panel">
+    <div class="resume-preview">
+      <h1 id="pv-name">Your Name</h1>
+      <p id="pv-contact">email@example.com | 0000000000</p>
+
+      <h2>Education</h2>
+      <p id="pv-edu">—</p>
+
+      <h2>Skills</h2>
+      <ul id="pv-skills"></ul>
+
+      <h2>Experience</h2>
+      <p id="pv-exp">—</p>
+    </div>
+  </main>
+
+</div>
+
+<script src="theme.js"></script>
+<script src="resume-editor.js"></script>
+</body>
+</html>
